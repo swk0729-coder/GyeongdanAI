@@ -27,6 +27,18 @@ jobs:
       - name: Extract project
         run: unzip -q GyeongdanAI_Android_v0_3.zip
 
+      - name: Fix Java Kotlin compatibility
+        run: |
+          cd GyeongdanAI_Android_v0_3
+          sed -i '/defaultConfig {/i\
+              compileOptions {\
+                  sourceCompatibility JavaVersion.VERSION_17\
+                  targetCompatibility JavaVersion.VERSION_17\
+              }\
+              kotlinOptions {\
+                  jvmTarget = "17"\
+              }' app/build.gradle
+
       - name: Build APK
         run: |
           cd GyeongdanAI_Android_v0_3
